@@ -50,6 +50,14 @@ class LivroControllerTest {
     }
 
     @Test
+    @DisplayName("GET /status retorna aplicação online (HTTP 200)")
+    void statusOnline() throws Exception {
+        mockMvc.perform(get("/status"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("online"));
+    }
+
+    @Test
     @DisplayName("2. GET /livros retorna lista e HTTP 200")
     void listagem() throws Exception {
         mockMvc.perform(get("/livros"))
@@ -119,7 +127,8 @@ class LivroControllerTest {
     void documentacao() throws Exception {
         mockMvc.perform(get("/documentacao"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.endpoints", hasSize(6)))
+                .andExpect(jsonPath("$.endpoints", hasSize(7)))
+                .andExpect(jsonPath("$.endpoints", hasItem("/status")))
                 .andExpect(jsonPath("$.endpoints", hasItem("/livros/cadastrar")));
     }
 }

@@ -16,14 +16,24 @@ public class HomeController {
         return Map.of("mensagem", "Bem-vindo ao sistema de gerenciamento da Biblioteca CloudTech Solutions");
     }
 
+    // Status da aplicação
+    @GetMapping("/status")
+    public Map<String, String> status() {
+        Map<String, String> resposta = new LinkedHashMap<>();
+        resposta.put("status", "online");
+        resposta.put("mensagem", "Aplicação da Biblioteca em execução");
+        return resposta;
+    }
+
     // f) Documentação dos endpoints
     @GetMapping("/documentacao")
     public Map<String, Object> documentacao() {
         Map<String, Object> resposta = new LinkedHashMap<>();
         resposta.put("endpoints", List.of(
-                "/", "/livros", "/livros/cadastrar", "/livros/alterar/{id}", "/livros/{id}", "/documentacao"));
+                "/", "/status", "/livros", "/livros/cadastrar", "/livros/alterar/{id}", "/livros/{id}", "/documentacao"));
         resposta.put("detalhes", List.of(
                 endpoint("GET", "/", "Mensagem de boas-vindas", "200"),
+                endpoint("GET", "/status", "Verifica se a aplicação está online", "200"),
                 endpoint("GET", "/livros", "Lista todos os livros", "200"),
                 endpoint("POST", "/livros/cadastrar", "Cadastra um livro (JSON no corpo)", "201 / 400"),
                 endpoint("PUT", "/livros/alterar/{id}", "Altera um livro (JSON no corpo)", "200 / 400 / 404"),

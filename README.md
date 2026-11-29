@@ -2,7 +2,7 @@
 
 API REST (Java 25 + Spring Boot 4) para gerenciar o acervo de livros: consulta, cadastro, consulta por ID e alteração.
 
-**URL pública:** https://SEU-DOMINIO.up.railway.app
+**URL pública:** library-production-2c5f119c.up.railway.app 
 
 ## Executar
 ```bash
